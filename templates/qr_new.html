@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Nový QR kód{% endblock %}
+{% block content %}
+
+<div class="d-flex align-items-center justify-content-center" style="min-height: 70vh;">
+    <div class="card p-4" style="width: 100%; max-width: 420px;">
+
+        <div class="d-flex align-items-center gap-2 mb-4">
+            <div style="width:40px; height:40px; border-radius:10px; background:#f1f0f8; display:flex; align-items:center; justify-content:center;">
+                <i class="ti ti-qrcode" style="font-size:20px; color:#6c63d4;"></i>
+            </div>
+            <div>
+                <div style="font-size:15px; font-weight:500;">Nový QR kód</div>
+                <div class="text-muted" style="font-size:13px;">Zadej text nebo URL</div>
+            </div>
+        </div>
+
+        <form method="post">
+            {{ form.csrf_token }}
+
+            <div class="mb-3">
+                <label class="form-label text-muted" style="font-size:13px;">Text nebo odkaz</label>
+                {{ form.qr_text(placeholder="https://example.com", class="form-control") }}
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100 d-flex align-items-center justify-content-center gap-2">
+                <i class="ti ti-qrcode"></i> Vygenerovat QR kód
+            </button>
+        </form>
+
+        <p class="text-center text-muted mt-4 mb-0" style="font-size:13px;">
+            <a href="{{ url_for('index') }}" class="text-dark d-inline-flex align-items-center gap-1">
+                <i class="ti ti-arrow-left" style="font-size:14px;"></i> Zpět domů
+            </a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

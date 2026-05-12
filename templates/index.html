@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Domů{% endblock %}
+{% block content %}
+
+<h2 style="font-size: 22px; font-weight: 500; margin-bottom: 1.5rem;">
+    Ahoj, {{ current_user.username }} 👋
+</h2>
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <span class="text-muted" style="font-size: 13px;">
+        Tvoje QR kódy ({{ user_library|length }})
+    </span>
+    <a href="{{ url_for('qr_new') }}" class="btn btn-dark btn-sm d-flex align-items-center gap-2">
+        <i class="ti ti-plus"></i> Nový QR kód
+    </a>
+</div>
+
+{% if user_library %}
+    {% for qr_text, qr_image_path in user_library %}
+    <div class="card mb-2 px-3 py-3 d-flex flex-row align-items-center gap-3">
+        <img src="/static/qr_images/{{ qr_image_path }}"
+             alt="{{ qr_text }}"
+             style="width:100px; height:100px; border-radius:8px; border:1px solid #e8e8e5; object-fit:cover;">
+        <span style="flex:1; font-size:14px; font-weight:500; word-break:break-all;">{{ qr_text }}</span>
+        <form method="POST" action="/qr-delete/{{ qr_image_path }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-sm d-flex align-items-center gap-1"
+                    style="color:#dc3545; border:1px solid #e8e8e5;">
+                <i class="ti ti-trash"></i> Smazat
+            </button>
+        </form>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="text-center py-5 text-muted">
+        <i class="ti ti-qrcode" style="font-size:40px; opacity:0.3; display:block; margin-bottom:0.75rem;"></i>
+        Zatím žádné QR kódy. Vytvoř první!
+    </div>
+{% endif %}
+
+<div style="margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid #e8e8e5;">
+    <div style="font-size:13px; font-weight:500; color:#dc3545; margin-bottom:4px;">Nebezpečná zóna</div>
+    <p class="text-muted" style="font-size:13px; margin-bottom:1rem;">
+        Smazání účtu je nevratné a odstraní všechny tvoje QR kódy.
+    </p>
+    <form method="POST" action="/delete-account"
+          onsubmit="return confirm('Opravdu chceš smazat svůj účet? Tato akce je nevratná.')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-sm d-flex align-items-center gap-2"
+                style="color:#dc3545; border:1px solid #f5c6cb;">
+            <i class="ti ti-user-x"></i> Smazat účet
+        </button>
+    </form>
+</div>
+
+{% endblock %}
